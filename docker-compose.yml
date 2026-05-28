@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: semplapipak-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-semplapipak}
+      POSTGRES_USER: ${POSTGRES_USER:-semplapipak}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-semplapipak}
+    ports:
+      - "5432:5432"
+    volumes:
+      - semplapipak_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-semplapipak} -d ${POSTGRES_DB:-semplapipak}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  semplapipak_pgdata:
